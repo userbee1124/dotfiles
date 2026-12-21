@@ -1,0 +1,18 @@
+:root, .theme-dark, .theme-darker, .theme-light, .visual-refresh {{
+  --background-primary: {background} !important;
+  --background-secondary: {color0} !important;
+  --background-secondary-alt: {color0} !important;
+  --background-tertiary: {background} !important;
+  --background-base-low: {background} !important;
+  --background-base-lower: {color0} !important;
+  --background-base-lowest: {background} !important;
+  --background-surface-high: {color0} !important;
+  --chat-background-default: {background} !important;
+  --text-normal: {foreground} !important;
+  --text-default: {foreground} !important;
+  --brand-experiment: {color4} !important;
+  --brand-500: {color4} !important;
+}}
+*, *::before, *::after {{
+  border-radius: 0 !important;
+}}

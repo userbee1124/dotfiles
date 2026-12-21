@@ -1,0 +1,7 @@
+blueman-applet &
+udiskie --tray &
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
+swaybg -i "$(cat ~/.cache/current_wall)" -m fill &
+waybar &
+nm-applet --indicator &
+/usr/libexec/polkit-gnome-authentication-agent-1 &

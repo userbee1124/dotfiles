@@ -1,0 +1,89 @@
+#!/bin/sh
+# fontset                  -> показать текущий шрифт
+# fontset list             -> список установленных шрифтов
+# fontset pick             -> выбрать шрифт в fuzzel
+# fontset size 26          -> поменять только размер (в пикселях)
+# fontset "Имя" 26 [pixel|smooth]  -> шрифт + размер (+ режим)
+STATE=~/.config/font.state
+[ -f "$STATE" ] && . "$STATE"
+NAME=${NAME:-CozetteVector}; SIZE=${SIZE:-26}; MODE=${MODE:-pixel}
+
+auto_mode() {
+  case "$1" in
+    *Cozette*|*Terminus*|*Unifont*|*Fixedsys*|*Tamsyn*|*Spleen*) echo pixel ;;
+    *) echo smooth ;;
+  esac
+}
+
+case "$1" in
+  "")   echo "$NAME, ${SIZE}px, режим $MODE"; exit 0 ;;
+  list) fc-list : family | sed 's/,.*//' | sort -u; exit 0 ;;
+  pick)
+    NAME="$(fc-list : family | sed 's/,.*//' | sort -u | fuzzel --dmenu -p 'font> ')" || exit 0
+    [ -z "$NAME" ] && exit 0
+    MODE="$(auto_mode "$NAME")" ;;
+  size) SIZE="$2" ;;
+  *)
+    NAME="$1"
+    [ -n "$2" ] && SIZE="$2"
+    MODE="${3:-$(auto_mode "$NAME")}" ;;
+esac
+
+case "$SIZE" in ''|*[!0-9]*) echo "размер должен быть числом (в px)"; exit 1 ;; esac
+fc-list "$NAME" | grep -q . || { echo "шрифт '$NAME' не найден (fontset list)"; exit 1; }
+
+case "$NAME" in
+  *Cozette*) [ $((SIZE % 13)) -ne 0 ] && echo "внимание: Cozette чёткий только при 13/26/39 px" ;;
+esac
+
+PT=$(awk "BEGIN{printf \"%.1f\", $SIZE*0.75}")
+PTI=$(awk "BEGIN{printf \"%.0f\", $SIZE*0.75}")
+HEIGHT=$((SIZE + 18))
+
+cat > "$STATE" <<EOS
+NAME="$NAME"
+SIZE=$SIZE
+MODE=$MODE
+EOS
+
+# fontconfig
+if [ "$MODE" = pixel ]; then AA=false; HINT=hintfull; else AA=true; HINT=hintslight; fi
+mkdir -p ~/.config/fontconfig
+cat > ~/.config/fontconfig/fonts.conf <<EOS
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <alias><family>monospace</family><prefer><family>$NAME</family></prefer></alias>
+  <alias><family>sans-serif</family><prefer><family>$NAME</family></prefer></alias>
+  <alias><family>serif</family><prefer><family>$NAME</family></prefer></alias>
+  <match target="font">
+    <edit name="antialias" mode="assign"><bool>$AA</bool></edit>
+    <edit name="hinting" mode="assign"><bool>true</bool></edit>
+    <edit name="hintstyle" mode="assign"><string>$HINT</string></edit>
+  </match>
+</fontconfig>
+EOS
+fc-cache -f
+
+# foot, fuzzel
+sed -i "s|^font=.*|font=$NAME:pixelsize=$SIZE|" ~/.config/foot/foot.ini ~/.config/fuzzel/fuzzel.ini
+
+# waybar
+sed -i -E "s|font-family: [^;]*;|font-family: \"$NAME\";|; s|font-size: [0-9]+px|font-size: ${SIZE}px|" ~/.config/waybar/style.css
+sed -i -E "s|\"height\": [0-9]+|\"height\": $HEIGHT|" ~/.config/waybar/config
+
+# labwc: шрифт заголовков и размер кнопок
+sed -i -E "s|(<font place=\"\" name=\")[^\"]*(\" size=\")[^\"]*|\1$NAME\2$PTI|" ~/.config/labwc/rc.xml
+sed -i -E "s|^window.button.width:.*|window.button.width: $SIZE|; s|^window.button.height:.*|window.button.height: $SIZE|" ~/.config/wal/templates/themerc
+
+# GTK
+gsettings set org.gnome.desktop.interface font-name "$NAME $PT"
+gsettings set org.gnome.desktop.interface monospace-font-name "$NAME $PT"
+
+
+# swaylock
+[ -f ~/.config/swaylock/base ] && sed -i "s|^font=.*|font=$NAME|; s|^font-size=.*|font-size=$SIZE|" ~/.config/swaylock/base
+# применить
+[ -f ~/.cache/current_wall ] && setwall "$(cat ~/.cache/current_wall)"
+pkill waybar; setsid waybar >/dev/null 2>&1 &
+echo "готово: $NAME, ${SIZE}px, режим $MODE"

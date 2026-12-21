@@ -1,0 +1,15 @@
+#!/bin/sh
+img="$(realpath "$1")" || exit 1
+echo "$img" > ~/.cache/current_wall
+wal -n -q -i "$img"
+ln -sf ~/.cache/wal/themerc ~/.local/share/themes/wal/openbox-3/themerc
+ln -sf ~/.cache/wal/gtk.css ~/.config/gtk-3.0/gtk.css
+ln -sf ~/.cache/wal/gtk.css ~/.config/gtk-4.0/gtk.css
+STEAMT=~/.local/share/Steam/millennium/themes/wal
+[ -d /home/dv/.var/app/dev.vencord.Vesktop/config/vesktop/themes ] && cp ~/.cache/wal/discord.css /home/dv/.var/app/dev.vencord.Vesktop/config/vesktop/themes/wal.css
+{ cat ~/.config/swaylock/base ~/.cache/wal/swaylock-colors; echo "image=$img"; } > ~/.config/swaylock/config
+pkill swaybg
+setsid swaybg -i "$img" -m fill >/dev/null 2>&1 &
+pkill -SIGUSR2 waybar
+labwc --reconfigure
+pywalfox update >/dev/null 2>&1

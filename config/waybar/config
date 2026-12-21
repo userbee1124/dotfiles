@@ -1,0 +1,28 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 35,
+  "modules-left": ["ext/workspaces", "wlr/taskbar"],
+  "modules-right": ["tray", "pulseaudio", "battery", "custom/tlp", "clock"],
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
+  "wlr/taskbar": {
+    "format": "{name}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "tooltip": false
+  },
+  "pulseaudio": { "format": "vol {volume}%", "format-muted": "mute", "on-click": "pavucontrol" },
+  "battery": { "format": "bat {capacity}%" },
+  "clock": { "format": "{:%H:%M  %d.%m}" },
+  "tray": { "spacing": 8 },
+"custom/tlp": {
+  "exec": "tlpmode",
+  "interval": 5,
+  "on-click": "tlpmode toggle",
+  "on-click-right": "tlpmode auto",
+  "tooltip": false
+},
+}

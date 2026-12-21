@@ -1,0 +1,7 @@
+font=CozetteVector
+font-size=17
+indicator-radius=90
+indicator-thickness=8
+show-failed-attempts
+ignore-empty-password
+scaling=fill

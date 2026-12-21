@@ -1,0 +1,9 @@
+@import url("../../.cache/wal/colors-waybar.css");
+
+* { border: none; border-radius: 0; font-family: "CozetteVector"; font-size: 17px; min-height: 0; }
+window#waybar { background: @background; color: @foreground; border-top: 2px solid @color4; }
+#workspaces button { padding: 0 10px; color: @foreground; background: @background; }
+#workspaces button.active { background: @color4; color: @background; }
+#taskbar button { padding: 0 10px; margin: 2px 2px; color: @foreground; background: @color0; }
+#taskbar button.active { background: @color4; color: @background; }
+#pulseaudio, #battery, #clock, #tray { padding: 0 10px; }

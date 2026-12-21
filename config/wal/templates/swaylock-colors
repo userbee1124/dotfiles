@@ -1,0 +1,17 @@
+color={background.strip}
+inside-color={background.strip}
+ring-color={color4.strip}
+line-color=00000000
+separator-color=00000000
+text-color={foreground.strip}
+key-hl-color={color2.strip}
+bs-hl-color={color1.strip}
+inside-ver-color={color4.strip}
+ring-ver-color={color4.strip}
+text-ver-color={background.strip}
+inside-wrong-color={color1.strip}
+ring-wrong-color={color1.strip}
+text-wrong-color={background.strip}
+inside-clear-color={color3.strip}
+ring-clear-color={color3.strip}
+text-clear-color={background.strip}

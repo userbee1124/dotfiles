@@ -1,0 +1,14 @@
+#!/bin/sh
+# shot        -> выделить область, сохранить в ~/Pictures и скопировать в буфер
+# shot copy   -> только в буфер, без файла
+# shot edit   -> выделить, открыть в swappy (пометки), оттуда сохранить/копировать
+region="$(slurp -b "#00000066" -c "#ffffffff" -w 2)" || exit 0
+case "$1" in
+  copy) grim -g "$region" - | wl-copy -t image/png ;;
+  edit) grim -g "$region" - | swappy -f - ;;
+  *)
+    mkdir -p ~/pic/scren
+    f=~/pic/scren/shot-$(date +%Y%m%d-%H%M%S).png
+    grim -g "$region" "$f" && wl-copy -t image/png < "$f"
+    ;;
+esac

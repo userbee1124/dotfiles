@@ -1,0 +1,14 @@
+:root {{
+  --wal-bg: {background};
+  --wal-fg: {foreground};
+  --wal-accent: {color4};
+  --wal-dark: {color0};
+}}
+*, *::before, *::after {{
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}}
+html, body {{
+  background: var(--wal-bg) !important;
+  color: var(--wal-fg) !important;
+}}

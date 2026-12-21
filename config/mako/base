@@ -1,0 +1,10 @@
+font=CozetteVector 19.5
+icons=0
+border-size=2
+border-radius=0
+padding=10
+margin=10
+width=420
+default-timeout=5000
+anchor=top-right
+layer=overlay

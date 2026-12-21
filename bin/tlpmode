@@ -1,0 +1,8 @@
+#!/bin/sh
+mode="$(tlp-stat -s 2>/dev/null | awk '/^Mode/ {print $3}')"
+case "$1" in
+  toggle)
+    if [ "$mode" = "AC" ] || [ "$mode" = "ac" ]; then sudo -n tlp bat; else sudo -n tlp ac; fi ;;
+  auto) sudo -n tlp start ;;
+  *) echo "pwr ${mode:-?}" ;;
+esac
